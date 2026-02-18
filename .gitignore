@@ -1,0 +1,17 @@
+# TypeScript / Node
+ts/node_modules/
+ts/dist/
+ts/config.json
+
+# PHP (si se usa)
+vendor/
+*.log
+.env
+.env.local
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

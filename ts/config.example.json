@@ -1,0 +1,14 @@
+{
+  "siigo": {
+    "authUrl": "https://api.siigo.com/auth",
+    "apiBaseUrl": "https://api.siigo.com/v1",
+    "clientId": "TU_CLIENT_ID",
+    "clientSecret": "TU_CLIENT_SECRET"
+  },
+  "hubspot": {
+    "apiBaseUrl": "https://api.hubapi.com",
+    "accessToken": "TU_HUBSPOT_ACCESS_TOKEN"
+  },
+  "httpRetries": 3,
+  "httpTimeoutMs": 30000
+}
