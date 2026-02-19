@@ -1,4 +1,4 @@
-/** Errores de dominio con mensaje claro para logs y no fallar en silencio */
+/** Errores de dominio con mensaje claro para logs; no fallar en silencio */
 export class SyncError extends Error {
   constructor(
     message: string,

@@ -1,12 +1,12 @@
 {
-  "name": "siigo-hubspot-sync",
+  "name": "fedesoft-cartera-siigo",
   "version": "1.0.0",
-  "description": "Sincronización segura de cartera Siigo → HubSpot",
+  "description": "Sincronización cartera Siigo → HubSpot (Node.js)",
   "type": "module",
-  "main": "dist/run.js",
+  "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/run.js",
+    "start": "node dist/index.js",
     "sync": "npm run build && npm start",
     "typecheck": "tsc --noEmit"
   },
@@ -14,6 +14,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "dotenv": "^16.3.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {

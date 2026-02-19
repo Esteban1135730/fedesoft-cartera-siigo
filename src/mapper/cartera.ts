@@ -27,16 +27,14 @@ function accumulate(
   facturaField: keyof Pick<CompanyCartera, 'numero_factura_2023' | 'numero_factura_2024' | 'numero_factura_2025'>,
   invoice: NormalizedInvoice
 ): void {
-  (company as Record<string, number>)[saldoField] += invoice.balance;
+  const saldo = company[saldoField];
+  (company as unknown as Record<string, number>)[saldoField] = (saldo ?? 0) + invoice.balance;
   const current = company[facturaField];
-  (company as Record<string, string>)[facturaField] =
+  (company as unknown as Record<string, string>)[facturaField] =
     current ? `${current}, ${invoice.invoice_number}` : invoice.invoice_number;
 }
 
-/**
- * Agrupa facturas por NIT y genera el payload de cartera por año para HubSpot.
- * Inmutable: no modifica el array de entrada.
- */
+/** Agrupa facturas por NIT y genera payload de cartera por año para HubSpot. */
 export function mapInvoicesToCarteraByNit(invoices: NormalizedInvoice[]): Map<string, CompanyCartera> {
   const result = new Map<string, CompanyCartera>();
   const costCenters = new Map<string, Set<string>>();
@@ -51,17 +49,11 @@ export function mapInvoicesToCarteraByNit(invoices: NormalizedInvoice[]): Map<st
     }
 
     const company = result.get(nit)!;
-    if (year <= 2023) {
-      accumulate(company, 'cartera_2023', 'numero_factura_2023', invoice);
-    } else if (year === 2024) {
-      accumulate(company, 'cartera_2024', 'numero_factura_2024', invoice);
-    } else if (year === 2025) {
-      accumulate(company, 'saldo_2025', 'numero_factura_2025', invoice);
-    }
+    if (year <= 2023) accumulate(company, 'cartera_2023', 'numero_factura_2023', invoice);
+    else if (year === 2024) accumulate(company, 'cartera_2024', 'numero_factura_2024', invoice);
+    else if (year === 2025) accumulate(company, 'saldo_2025', 'numero_factura_2025', invoice);
 
-    if (invoice.cost_center.trim() !== '') {
-      costCenters.get(nit)!.add(invoice.cost_center);
-    }
+    if (invoice.cost_center.trim() !== '') costCenters.get(nit)!.add(invoice.cost_center);
   }
 
   for (const [nit, company] of result) {

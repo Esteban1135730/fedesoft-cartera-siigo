@@ -1,0 +1,8 @@
+services:
+  sync:
+    build: .
+    image: fedesoft-cartera-siigo:latest
+    env_file: .env
+    # Modo “siempre activo”: el contenedor corre en bucle y hace sync cada SYNC_INTERVAL_MINUTES.
+    # Si no defines SYNC_INTERVAL_MINUTES en .env, el sync se ejecuta una vez y el contenedor termina.
+    restart: unless-stopped

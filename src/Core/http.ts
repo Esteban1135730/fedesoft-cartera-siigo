@@ -19,13 +19,12 @@ function isRetryable(status: number): boolean {
   return status === 429 || status >= 500;
 }
 
-async function sleep(ms: number): Promise<void> {
+function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 /**
- * Cliente HTTP con reintentos (solo para 429/5xx), timeout y tipado.
- * No devuelve nunca "a ciegas": o data válida o lanza.
+ * Cliente HTTP con reintentos (429/5xx), timeout y tipado. Falla explícito si algo sale mal.
  */
 export async function request<T = unknown>(
   method: HttpMethod,
@@ -74,13 +73,10 @@ export async function request<T = unknown>(
         ok: res.ok,
       };
 
-      if (res.ok) {
-        return response;
-      }
+      if (res.ok) return response;
 
       if (isRetryable(res.status) && attempt < retries) {
-        const delay = Math.min(1000 * 2 ** attempt, 10_000);
-        await sleep(delay);
+        await sleep(Math.min(1000 * 2 ** attempt, 10_000));
         lastError = new Error(`HTTP ${res.status} (reintento ${attempt + 1}/${retries})`);
         continue;
       }
@@ -101,14 +97,14 @@ export async function request<T = unknown>(
   throw lastError ?? new Error('Error HTTP desconocido');
 }
 
-export async function get<T>(url: string, options?: HttpOptions): Promise<HttpResponse<T>> {
+export function get<T>(url: string, options?: HttpOptions): Promise<HttpResponse<T>> {
   return request<T>('GET', url, undefined, options);
 }
 
-export async function post<T>(url: string, body: object, options?: HttpOptions): Promise<HttpResponse<T>> {
+export function post<T>(url: string, body: object, options?: HttpOptions): Promise<HttpResponse<T>> {
   return request<T>('POST', url, body, options);
 }
 
-export async function patch<T>(url: string, body: object, options?: HttpOptions): Promise<HttpResponse<T>> {
+export function patch<T>(url: string, body: object, options?: HttpOptions): Promise<HttpResponse<T>> {
   return request<T>('PATCH', url, body, options);
 }

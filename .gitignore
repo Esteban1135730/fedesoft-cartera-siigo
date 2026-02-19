@@ -1,15 +1,8 @@
-# TypeScript / Node
-ts/node_modules/
-ts/dist/
-ts/config.json
-
-# PHP (si se usa)
-vendor/
-*.log
+node_modules/
+dist/
 .env
 .env.local
-
-# IDE / OS
+*.log
 .idea/
 .vscode/
 *.swp
